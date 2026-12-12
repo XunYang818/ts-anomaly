@@ -1,0 +1,17 @@
+{
+  "validation": {
+    "n": 129401,
+    "positives": 39004,
+    "events": 6,
+    "predictions_sha256": "f8a5de36659bb26b31f74d50997150689ad3aaa1b3476b5283a85a6cfb428145"
+  },
+  "test": {
+    "n": 140341,
+    "positives": 5305,
+    "events": 10,
+    "predictions_sha256": "a0de1167cc1542402517fe8590a9a97c6196b3c0aea1c6930f7a7a2954d53504"
+  },
+  "few": 100,
+  "opened": 32,
+  "events": 1056
+}

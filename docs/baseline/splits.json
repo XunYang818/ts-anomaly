@@ -1,0 +1,47 @@
+{
+  "boundary_starts": {
+    "validation": "2015-12-30T12:00:00",
+    "test": "2016-01-01T00:00:00"
+  },
+  "splits": {
+    "train": {
+      "start": "2015-12-22T16:30:00",
+      "end": "2015-12-30T11:59:59",
+      "samples": 675000,
+      "normal": 664688,
+      "anomalies": 10312,
+      "anomaly_fraction": 0.015277037037037037,
+      "positive_runs": 20,
+      "timestamp_gaps": 0,
+      "seconds_missing_between_rows": 0,
+      "file": "train.npz",
+      "sha256": "a85aa16b3bd30dcb9707400f29f46e40255236b57b9b8b9a41be2325fffdd32b"
+    },
+    "validation": {
+      "start": "2015-12-30T12:00:00",
+      "end": "2015-12-31T23:59:59",
+      "samples": 129519,
+      "normal": 90515,
+      "anomalies": 39004,
+      "anomaly_fraction": 0.30114500575205183,
+      "positive_runs": 5,
+      "timestamp_gaps": 1,
+      "seconds_missing_between_rows": 81,
+      "file": "validation.npz",
+      "sha256": "94c8d7d07e7a8e1afc8139892cff988dcfedd877ecfd5117bace0df8eccff734"
+    },
+    "test": {
+      "start": "2016-01-01T00:00:00",
+      "end": "2016-01-02T14:59:59",
+      "samples": 140400,
+      "normal": 135095,
+      "anomalies": 5305,
+      "anomaly_fraction": 0.03778490028490029,
+      "positive_runs": 10,
+      "timestamp_gaps": 0,
+      "seconds_missing_between_rows": 0,
+      "file": "test.npz",
+      "sha256": "3d680e056ae4cab4e15b4e321f2c8cec4c859b497f695b2f2a166a360cac8815"
+    }
+  }
+}

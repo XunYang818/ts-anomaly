@@ -1,0 +1,4 @@
+# Preserve the input bytes recorded in the experiment manifests.
+docs/detection/lock.json text eol=crlf
+docs/baseline/splits.json text eol=crlf
+docs/baseline/data_audit.json text eol=crlf

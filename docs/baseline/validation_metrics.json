@@ -1,0 +1,203 @@
+{
+  "evaluated_split": "validation",
+  "model": {
+    "name": "LogisticRegression",
+    "solver": "lbfgs",
+    "class_weight": "balanced",
+    "C": 1.0,
+    "max_iter": 500,
+    "iterations": 441
+  },
+  "threshold": 0.5,
+  "preprocessing": {
+    "name": "StandardScaler",
+    "fit_split": "train",
+    "feature_count": 51,
+    "constant_training_features": [
+      "P202",
+      "P401",
+      "P403",
+      "P404",
+      "P502",
+      "P601",
+      "P603"
+    ]
+  },
+  "accuracy": 0.8359777329967032,
+  "precision": 0.672139727833133,
+  "recall": 0.8889601066557277,
+  "false_positive_rate": 0.1868530077887643,
+  "all_normal_accuracy": 0.6988549942479482,
+  "confusion_matrix_order": [
+    "Normal",
+    "Attack"
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix": [
+    [
+      73602,
+      16913
+    ],
+    [
+      4331,
+      34673
+    ]
+  ],
+  "longest_false_alarm_seconds": 2046,
+  "label_runs": {
+    "count": 5,
+    "detected": 4,
+    "detection_rate": 0.8,
+    "macro_recall": 0.7690689757345727,
+    "events": [
+      {
+        "start": "2015-12-30T17:04:56",
+        "end": "2015-12-30T17:29:00",
+        "anomalies": 1445,
+        "hits": 1443,
+        "recall": 0.9986159169550173,
+        "first_detection_seconds": 0.0,
+        "alarm_active_before_start": true,
+        "first_new_alarm_seconds": 1422.0
+      },
+      {
+        "start": "2015-12-31T01:17:08",
+        "end": "2015-12-31T11:15:27",
+        "anomalies": 35900,
+        "hits": 31972,
+        "recall": 0.8905849582172702,
+        "first_detection_seconds": 1892.0,
+        "alarm_active_before_start": false,
+        "first_new_alarm_seconds": 1892.0
+      },
+      {
+        "start": "2015-12-31T15:32:00",
+        "end": "2015-12-31T15:34:00",
+        "anomalies": 121,
+        "hits": 119,
+        "recall": 0.9834710743801653,
+        "first_detection_seconds": 1.0,
+        "alarm_active_before_start": false,
+        "first_new_alarm_seconds": 1.0
+      },
+      {
+        "start": "2015-12-31T15:47:40",
+        "end": "2015-12-31T16:07:10",
+        "anomalies": 1171,
+        "hits": 1139,
+        "recall": 0.9726729291204099,
+        "first_detection_seconds": 0.0,
+        "alarm_active_before_start": true,
+        "first_new_alarm_seconds": 1136.0
+      },
+      {
+        "start": "2015-12-31T22:05:34",
+        "end": "2015-12-31T22:11:40",
+        "anomalies": 367,
+        "hits": 0,
+        "recall": 0.0,
+        "first_detection_seconds": null,
+        "alarm_active_before_start": false,
+        "first_new_alarm_seconds": null
+      }
+    ],
+    "longest_run_anomaly_fraction": 0.9204184186237309
+  },
+  "logged_attacks": {
+    "count": 6,
+    "detected": 4,
+    "detection_rate": 0.6666666666666666,
+    "macro_recall": 0.6482279620317527,
+    "events": [
+      {
+        "attack_id": 26,
+        "start": "2015-12-30T17:04:56",
+        "end": "2015-12-30T17:29:00",
+        "anomalies": 1445,
+        "hits": 1443,
+        "recall": 0.9986159169550173,
+        "first_detection_seconds": 0.0,
+        "alarm_active_before_start": true,
+        "first_new_alarm_seconds": 1422.0
+      },
+      {
+        "attack_id": 27,
+        "start": "2015-12-31T01:17:08",
+        "end": "2015-12-31T01:45:18",
+        "anomalies": 1691,
+        "hits": 0,
+        "recall": 0.0,
+        "first_detection_seconds": null,
+        "alarm_active_before_start": false,
+        "first_new_alarm_seconds": null
+      },
+      {
+        "attack_id": 28,
+        "start": "2015-12-31T01:45:19",
+        "end": "2015-12-31T11:15:27",
+        "anomalies": 34209,
+        "hits": 31972,
+        "recall": 0.9346078517349236,
+        "first_detection_seconds": 201.0,
+        "alarm_active_before_start": false,
+        "first_new_alarm_seconds": 201.0
+      },
+      {
+        "attack_id": 29,
+        "start": "2015-12-31T15:32:00",
+        "end": "2015-12-31T15:34:00",
+        "anomalies": 121,
+        "hits": 119,
+        "recall": 0.9834710743801653,
+        "first_detection_seconds": 1.0,
+        "alarm_active_before_start": false,
+        "first_new_alarm_seconds": 1.0
+      },
+      {
+        "attack_id": 30,
+        "start": "2015-12-31T15:47:40",
+        "end": "2015-12-31T16:07:10",
+        "anomalies": 1171,
+        "hits": 1139,
+        "recall": 0.9726729291204099,
+        "first_detection_seconds": 0.0,
+        "alarm_active_before_start": true,
+        "first_new_alarm_seconds": 1136.0
+      },
+      {
+        "attack_id": 31,
+        "start": "2015-12-31T22:05:34",
+        "end": "2015-12-31T22:11:40",
+        "anomalies": 367,
+        "hits": 0,
+        "recall": 0.0,
+        "first_detection_seconds": null,
+        "alarm_active_before_start": false,
+        "first_new_alarm_seconds": null
+      }
+    ],
+    "excluded": []
+  },
+  "without_longest_label_run": {
+    "accuracy": 0.8150375457973275,
+    "precision": 0.13770775976343427,
+    "recall": 0.8701675257731959,
+    "false_positive_rate": 0.1868530077887643,
+    "all_normal_accuracy": 0.9668443371537829,
+    "confusion_matrix_order": [
+      "Normal",
+      "Attack"
+    ],
+    "confusion_matrix_rows": "actual",
+    "confusion_matrix": [
+      [
+        73602,
+        16913
+      ],
+      [
+        403,
+        2701
+      ]
+    ]
+  }
+}
