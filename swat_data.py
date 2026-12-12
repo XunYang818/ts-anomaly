@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, time
 from hashlib import file_digest, sha256 as hash_bytes
 from io import BytesIO
@@ -82,6 +83,10 @@ class AttackInterval(NamedTuple):
             timestamps.searchsorted(self.start),
             timestamps.searchsorted(self.end, side="right"),
         )
+
+
+def raw_directory() -> Path:
+    return Path(os.getenv("SWAT_RAW_DIR", "data/raw"))
 
 
 def sha256(path: Path) -> str:

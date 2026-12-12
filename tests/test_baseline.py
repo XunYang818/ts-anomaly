@@ -442,6 +442,25 @@ class OutputTests(TestCase):
             )
             np.testing.assert_array_equal(data["labels"], [0, 1])
 
+    def test_raw_directory_from_environment_and_cli(self):
+        from detection.data import attack_log_path
+
+        with patch.dict("os.environ", SWAT_RAW_DIR="custom"):
+            self.assertEqual(attack_log_path(), Path("custom") / swat_data.ATTACK_LOG)
+            for extra, expected in [([], "custom"), (["--raw-dir", "other"], "other")]:
+                argv = ["prepare_data.py", "--output-dir", "unused", *extra]
+                with (
+                    patch("sys.argv", argv),
+                    patch.object(Path, "exists", return_value=False),
+                    patch.object(Path, "is_symlink", return_value=False),
+                    patch.object(
+                        prepare_data, "load_swat", side_effect=RuntimeError
+                    ) as load,
+                    self.assertRaises(RuntimeError),
+                ):
+                    prepare_data.main()
+                load.assert_called_once_with(Path(expected))
+
     def test_existing_output_is_rejected_before_reading_workbooks(self):
         with (
             patch("sys.argv", ["prepare_data.py", "--output-dir", "existing"]),

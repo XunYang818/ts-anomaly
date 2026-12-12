@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from detection.data import (
-    ATTACK_LOG,
+    attack_log_path,
     FIT,
     STOP,
     NORMAL,
@@ -15,9 +15,10 @@ from detection.data import (
     intervals,
     load,
     read,
-    SOURCE,
+    manifest_sha256,
+    source_hashes,
 )
-from swat_data import sha256, SIGNALS
+from swat_data import SIGNALS
 
 FAMILIES = ("LIT", "FIT", "AIT", "P")
 SPLITS = ("validation", "test")
@@ -30,13 +31,14 @@ SNAPSHOT = Path("docs/detection/lock.json")
 
 
 def check_source():
-    digest = sha256(SOURCE / "splits.json")
+    hashes = source_hashes()
+    digest = hashes["splits.json"]
     if digest != read(SNAPSHOT)["split_hash"]:
         raise ValueError("Expected the same time split as the detection experiment")
     return dict(
         split_hash=digest,
-        detection_lock=sha256(SNAPSHOT),
-        audit_hash=sha256(SOURCE / "data_audit.json"),
+        detection_lock=manifest_sha256(SNAPSHOT),
+        audit_hash=hashes["data_audit.json"],
     )
 
 
@@ -51,7 +53,7 @@ def families(target):
 
 
 def catalog():
-    df = pd.read_excel(Path("data/raw") / ATTACK_LOG, engine="calamine")
+    df = pd.read_excel(attack_log_path(), engine="calamine")
     targets = df.set_index("Attack #")["Attack Point"]
     records = []
     for e in intervals():

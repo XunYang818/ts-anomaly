@@ -10,7 +10,7 @@ import torch
 from swat_data import sha256
 from .data import (
     OUT,
-    SOURCE,
+    split_hash,
     SEEDS,
     load,
     read,
@@ -103,7 +103,7 @@ def freeze():
     save(OUT / "validation_events.json", detail)
     save(
         OUT / "lock.json",
-        dict(models=selected, split_hash=sha256(SOURCE / "splits.json")),
+        dict(models=selected, split_hash=split_hash()),
     )
 
 
@@ -130,7 +130,7 @@ def infer(key, record, x, t, common, folder=None):
 
 def test():
     lock = read(OUT / "lock.json")
-    if sha256(SOURCE / "splits.json") != lock["split_hash"]:
+    if split_hash() != lock["split_hash"]:
         raise ValueError("Splits changed after validation")
     for key, rec in lock["models"].items():
         if rec["hashes"] != [sha256(p) for p in artifacts(key)]:

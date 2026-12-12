@@ -13,7 +13,7 @@ from .data import (
     NORMAL,
     SIGNALS,
     SEEDS,
-    SOURCE,
+    split_hash,
     read,
     load,
     intervals,
@@ -147,7 +147,7 @@ def alarm_study():
     import torch
 
     lock = read(OUT / "lock.json")
-    if lock["split_hash"] != sha256(SOURCE / "splits.json"):
+    if lock["split_hash"] != split_hash():
         raise ValueError("Data split changed")
     x, _, t = load("train")
     cal = detrend(x[STOP:NORMAL], t[STOP:NORMAL])

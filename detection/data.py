@@ -2,12 +2,13 @@
 
 import json
 import os
+from hashlib import sha256 as hash_bytes
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from swat_data import sha256, SIGNALS, ATTACK_LOG, load_attack_intervals
+from swat_data import sha256, SIGNALS, ATTACK_LOG, load_attack_intervals, raw_directory
 
 SOURCE = Path(os.getenv("SWAT_SOURCE", "outputs/baseline"))
 OUT = Path(os.getenv("SWAT_OUT", "outputs/detection"))
@@ -26,24 +27,40 @@ def save(path, data):
     )
 
 
+def manifest_sha256(path: Path) -> str:
+    """Use the published manifests' CRLF convention on every platform."""
+    content = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    return hash_bytes(content).hexdigest()
+
+
+def split_hash():
+    return manifest_sha256(SOURCE / "splits.json")
+
+
+def source_hashes():
+    return {
+        "splits.json": split_hash(),
+        "data_audit.json": manifest_sha256(SOURCE / "data_audit.json"),
+    }
+
+
 def training_source(folder):
     """Pin training scores to their actual split and attack log before fitting."""
-    save(
-        folder / "source.json",
-        {name: sha256(SOURCE / name) for name in ("splits.json", "data_audit.json")},
-    )
+    save(folder / "source.json", source_hashes())
 
 
 def verify_source(folder):
     recorded = read(folder / "source.json")
-    if recorded != {
-        name: sha256(SOURCE / name) for name in ("splits.json", "data_audit.json")
-    }:
+    if recorded != source_hashes():
         raise ValueError(f"Data changed since training in {folder}")
 
 
+def attack_log_path():
+    return raw_directory() / ATTACK_LOG
+
+
 def intervals():
-    log, audit = load_attack_intervals(Path("data/raw") / ATTACK_LOG)
+    log, audit = load_attack_intervals(attack_log_path())
     if (
         audit["sha256"]
         != read(SOURCE / "data_audit.json")["attack_log_comparison"]["sha256"]

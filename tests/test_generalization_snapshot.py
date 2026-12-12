@@ -31,7 +31,8 @@ class GeneralizationSnapshot(TestCase):
             run = protocol(folder)
             for key, path in files.items():
                 with self.subTest(variant=folder.name, file=path.name):
-                    self.assertEqual(run[key], sha256(path.read_bytes()).hexdigest())
+                    text = path.read_text(encoding="utf8").replace("\n", "\r\n")
+                    self.assertEqual(run[key], sha256(text.encode("utf8")).hexdigest())
 
     def test_matched_splits(self):
         base, delta = map(protocol, DIRS)

@@ -72,6 +72,20 @@ class DetectionTests(TestCase):
                 th = budget_threshold(scores)
                 self.assertLessEqual(np.count_nonzero(scores >= th), n // 100)
 
+    def test_manifest_hash_preserves_published_digest_across_line_endings(self):
+        from hashlib import sha256
+        from unittest.mock import Mock
+        from detection.data import manifest_sha256
+
+        path = Mock()
+        original = b'{\r\n  "samples": 42\r\n}\r\n'
+        expected = sha256(original).hexdigest()
+        for content in (original, original.replace(b"\r\n", b"\n")):
+            path.read_bytes.return_value = content
+            self.assertEqual(manifest_sha256(path), expected)
+        path.read_bytes.return_value = original.replace(b"42", b"43")
+        self.assertNotEqual(manifest_sha256(path), expected)
+
     def test_metadata_change_before_freeze(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory

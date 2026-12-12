@@ -43,10 +43,10 @@ def train_history(x, t, v, vt, dest):
 
 
 def history():
-    from .data import SOURCE
+    from .data import split_hash
 
     lock = read(OUT / "lock.json")
-    if lock["split_hash"] != sha256(SOURCE / "splits.json"):
+    if lock["split_hash"] != split_hash():
         raise ValueError("History study requires the original data split")
     normal = lock["models"]
     DEST.mkdir(parents=True)

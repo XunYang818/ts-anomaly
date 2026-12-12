@@ -1,4 +1,6 @@
 name: ts-anomaly
+variables:
+  PYTHONNOUSERSITE: "1"
 channels:
   - conda-forge
 dependencies:

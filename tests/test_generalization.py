@@ -1,4 +1,6 @@
+from pathlib import Path
 from unittest import TestCase
+from unittest.mock import patch
 
 import numpy as np
 
@@ -9,6 +11,31 @@ from swat_data import SIGNALS
 
 
 class ProtocolTests(TestCase):
+    def test_conflicting_variant_rejected_before_accessing_data(self):
+        import run_generalization as run
+
+        for step in ("predict", "report", "audit"):
+            with (
+                self.subTest(step=step),
+                patch.object(run, "read", return_value={"variant": "base"}),
+                patch.object(run.p, "check_source") as source,
+                self.assertRaisesRegex(ValueError, "delta.*base"),
+            ):
+                run.verify(Path("existing"), step, "delta")
+            source.assert_not_called()
+
+    def test_report_uses_saved_variant_if_unspecified(self):
+        import run_generalization as run
+
+        lock = {"variant": "delta", "records": []}
+        with (
+            patch.object(run, "read", return_value=lock),
+            patch.object(run.p, "check_source", return_value={}),
+            patch.object(run.p, "catalog", return_value=[]),
+        ):
+            for variant in (None, "delta"):
+                self.assertEqual(run.verify(Path("existing"), "report", variant), lock)
+
     def test_multitarget(self):
         self.assertEqual(families("P-501, FIT-502; P-502"), ["FIT", "P"])
         self.assertEqual(families("Mv-303"), ["MV"])

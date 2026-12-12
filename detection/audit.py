@@ -5,7 +5,7 @@ import pandas as pd
 from sklearn import metrics as sk
 
 from swat_data import sha256
-from .data import OUT, SOURCE, SEEDS, STOP, NORMAL, load, ends, intervals, read, save
+from .data import OUT, SEEDS, STOP, NORMAL, load, ends, intervals, read, save, split_hash
 
 
 def check_points(y, score, threshold, row):
@@ -169,7 +169,7 @@ def coverage(events):
 
 def audit():
     lock = read(OUT / "lock.json")
-    if lock["split_hash"] != sha256(SOURCE / "splits.json"):
+    if lock["split_hash"] != split_hash():
         raise ValueError("Mismatched source")
     _, y, t = load("test")
     common = ends(t, 60)

@@ -58,8 +58,13 @@ def train(out, variant):
     return lock
 
 
-def verify(out, step):
+def verify(out, step, variant=None):
     lock = read(out / "protocol.json")
+    if variant is not None and variant != lock["variant"]:
+        raise ValueError(
+            f"--variant {variant} conflicts with {out / 'protocol.json'} "
+            f"(trained with {lock['variant']})"
+        )
     for key, value in p.check_source().items():
         if lock[key] != value:
             raise ValueError(f"Data source differs from the training record: {key}")
@@ -102,15 +107,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("step", choices=["train", "predict", "report", "audit", "all"])
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--variant", choices=["base", "delta"], default="base")
+    parser.add_argument(
+        "--variant",
+        choices=["base", "delta"],
+        help="Default: base for training, saved variant for an existing --out",
+    )
     args = parser.parse_args()
-    out, step = args.out or Path(f"outputs/generalization-{args.variant}"), args.step
+    variant = args.variant or "base"
+    out, step = args.out or Path(f"outputs/generalization-{variant}"), args.step
     torch.set_num_threads(1)
     with threadpool_limits(limits=2):
         if step in ("train", "all"):
-            lock = train(out, args.variant)
+            lock = train(out, variant)
         else:
-            lock = verify(out, step)
+            lock = verify(out, step, args.variant)
         if step in ("predict", "all"):
             if any((out / f"{s}.npz").exists() for s in p.SPLITS):
                 raise FileExistsError("Use a new output directory")

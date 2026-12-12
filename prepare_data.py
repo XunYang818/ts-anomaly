@@ -22,6 +22,7 @@ from swat_data import (
     LABEL_COLUMN,
     SPLIT_STARTS,
     load_swat,
+    raw_directory,
     recording_stats,
     sha256,
 )
@@ -195,8 +196,8 @@ def main() -> None:
     parser.add_argument(
         "--raw-dir",
         type=Path,
-        default=Path("data/raw"),
-        help="Directory containing the three XLSX files",
+        default=raw_directory(),
+        help="Directory containing the three XLSX files (default: SWAT_RAW_DIR or data/raw)",
     )
     parser.add_argument(
         "--output-dir",
