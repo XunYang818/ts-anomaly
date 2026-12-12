@@ -1,0 +1,13 @@
+model,primary,events,any_hit,new_alarm,early,half_covered,early_and_half
+LR_42,True,10,4,4,3,2,2
+XGB0_downsample_42,True,10,2,2,0,1,0
+IF0_42,True,10,8,5,5,5,2
+IF0_73,True,10,8,6,4,4,1
+IF0_2026,True,10,9,5,4,5,2
+IF2_mixed_42,False,10,5,5,3,1,1
+XGB0_downsample_73,True,10,3,3,0,1,0
+XGB0_downsample_2026,True,10,5,5,0,1,0
+AE60_h64_mixed_42,False,10,10,0,0,10,0
+AE60_local_h64_42,True,10,9,9,8,5,5
+AE60_local_h64_73,True,10,9,9,8,5,5
+AE60_local_h64_2026,True,10,9,9,9,5,5

@@ -114,7 +114,11 @@ def event_metrics(predictions: pd.DataFrame, intervals: list[AttackInterval]) ->
             "first_new_alarm_seconds": delay(triggered),
         }
 
-    bounds = run_bounds(positive)
+    # Consecutive rows may lie on opposite sides of a sampling gap.
+    linked = positive[:-1] & positive[1:] & adjacent
+    starts = np.flatnonzero(positive & ~np.r_[False, linked])
+    stops = np.flatnonzero(positive & ~np.r_[linked, False]) + 1
+    bounds = np.column_stack((starts, stops))
     runs = [score(slice(i, j), timestamps[i], timestamps[j - 1]) for i, j in bounds]
     longest_fraction = None
     keep = np.ones(len(actual), dtype=bool)

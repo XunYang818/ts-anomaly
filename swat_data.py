@@ -132,7 +132,7 @@ def recording_stats(frame: pd.DataFrame) -> dict:
         "normal": int((~positives).sum()),
         "anomalies": int(positives.sum()),
         "anomaly_fraction": float(positives.mean()),
-        "positive_runs": int((positives & ~np.r_[False, positives[:-1]]).sum()),
+        "positive_runs": int((positives & ~np.r_[False, positives[:-1] & (elapsed == 1)]).sum()),
         "timestamp_gaps": int((elapsed > 1).sum()),
         "seconds_missing_between_rows": int(np.maximum(elapsed - 1, 0).sum()),
     }

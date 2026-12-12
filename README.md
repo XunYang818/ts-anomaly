@@ -1,8 +1,12 @@
 # SWaT 工业时间序列异常检测
 
+[第二阶段实验分析](docs/第二阶段实验分析.md) · [从 GitHub 核对结果或复现实验](docs/第二阶段复现.md) · [逐次结果与图表](docs/stage2/)
+
+## 第一阶段｜数据准备与流程验证
+
 第一轮使用 SWaT 的 51 个信号训练逐点二分类基线。流程从原始 Excel 生成数据核对记录、可复用的时间划分、验证集指标和图表。
 
-## 复现
+### 复现
 
 将 `SWaTdataset.zip` 中的下列文件解压到仓库内的 `data/raw/`，保留文件名。
 
@@ -22,9 +26,9 @@ python -B run_stage1.py --raw-dir data/raw --output-dir outputs/stage1
 
 每次运行使用新的输出目录。`splits.json` 在所有产物写完后生成，可用于识别完整的运行。
 
-快速回归检查使用 `python -B -m unittest discover -s tests`，无需读取原始工作表。
+第一阶段快速回归检查使用 `python -B -m unittest discover -s tests -p test_stage1.py`，无需读取原始工作表。
 
-## 数据与划分
+### 数据与划分
 
 两个工作表共 944,919 行，字段包含时间戳、51 个数值信号和逐点标签。按信号名前缀区分 25 个传感器读数和 26 个执行器状态。清理字段名的前导空格，将 37 处 `A ttack` 统一为 `Attack`，标签编码为 `Normal=0`、`Attack=1`。数据无缺失单元格和重复时间戳，保留原始时间戳。攻击阶段的 449,919 行中，395,298 行标为正常。2015-12-31 21:00:37 至 21:01:57 有 81 秒采样缺口，位于验证集。
 
@@ -38,7 +42,7 @@ python -B run_stage1.py --raw-dir data/raw --output-dir outputs/stage1
 | 验证 | 2015-12-30 12:00:00 至 2015-12-31 23:59:59 | 129,519 | 39,004 | 30.11% | 5 |
 | 测试 | 2016-01-01 00:00:00 至 2016-01-02 14:59:59 | 140,400 | 5,305 | 3.78% | 10 |
 
-## 基线与输出
+### 基线与输出
 
 使用 `StandardScaler` 和类别加权的逻辑回归，两步均只在训练集拟合。输入为每一时刻的 51 个信号，分类阈值固定为 0.5。第一轮只评估验证集，测试集用于后续统一评估。
 
@@ -61,3 +65,7 @@ python -B run_stage1.py --raw-dir data/raw --output-dir outputs/stage1
 - `signal_examples.png` 展示验证集异常时段附近的四个信号，`class_distribution.png` 展示三组的样本数及异常占比。
 
 在同一 Miniforge 环境从原始工作表独立运行两次，全部输出文件的 SHA-256 一致。
+
+## 第二阶段｜统一比较与扩展分析
+
+见 [第二阶段实验分析](docs/第二阶段实验分析.md) 和 [复现指南](docs/第二阶段复现.md)。第二阶段在相同时间划分上比较逻辑回归、XGBoost、Isolation Forest 和 LSTM Autoencoder。报告附三种随机种子、误报与检测延迟、长尾敏感性、逐事件覆盖率和失效案例。阶段二使用单独的 `environment-stage2.yml`，可直接运行两个阶段。上方为第一阶段的原始记录。
